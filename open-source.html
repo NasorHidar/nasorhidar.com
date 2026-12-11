@@ -3,303 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nasor Hidar's Open Source & Security Contributions — OWASP DefectDojo PR #14754, 150+ CI/CD checks passed, upstream Django security engineering.">
-  <title>Open Source & Security | Nasor Hidar</title>
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Open Source & Security | Nasor Hidar">
-  <meta property="og:description" content="Merged upstream contributor to OWASP DefectDojo. 150+ CI checks passed in enterprise vulnerability management.">
-  <meta property="og:image" content="./preview.png">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-
-  <!-- CDNs: Tailwind, FontAwesome -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Custom Stylesheet -->
+  <meta name="description" content="Open-source work by Nasor Hidar: merged OWASP DefectDojo pull request #14754, 150+ CI/CD checks, IEEE Student Branch JU treasurer and UNDP Futurenation volunteer.">
+  <title>Open Source | Nasor Hidar</title>
+  <meta property="og:title" content="Open Source | Nasor Hidar">
+  <meta property="og:description" content="Upstream security engineering: a merged PR into OWASP DefectDojo plus community leadership.">
+  <meta property="og:image" content="https://nasorhidar.com/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#c7c1ff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;600&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Importmap for Three.js ES Module -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
-<body data-scene="open-source" class="bg-[#06070d] text-slate-100 selection:bg-cyan-500 selection:text-slate-950">
+<body data-scene="open-source">
 
-  <!-- 3D WebGL Background Canvas -->
-  <canvas id="webgl-canvas"></canvas>
+  <canvas id="stage" aria-hidden="true"></canvas>
 
-  <!-- Cyber Spatial Grid Overlay -->
-  <div class="cyber-grid-overlay"></div>
-
-  <!-- HERO SECTION ────────────────────────────────────────────────────────── -->
-  <section class="relative pt-36 pb-16 px-6 z-10 overflow-hidden">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <div class="lg:col-span-8">
-          <div class="hero-animate inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/30 text-emerald-400 text-xs font-mono font-medium mb-6 backdrop-blur-md">
-            <i class="fas fa-code-branch text-xs"></i>
-            <span>Upstream Security Engineering</span>
-          </div>
-
-          <h1 class="hero-animate font-display text-5xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-            Open Source &amp;<br>
-            <span class="gradient-text">Security Ecosystems</span>
-          </h1>
-
-          <p class="hero-animate text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Contributing production patches to enterprise cybersecurity frameworks, navigating complex CI/CD verification suites, and collaborating with global open-source maintainers.
-          </p>
+  <main>
+    <section class="hero inner">
+      <div class="speed-lines" aria-hidden="true"></div>
+      <span class="deco kanji" style="right:3%;bottom:6px;font-size:8rem" data-speed="0.2" aria-hidden="true">公開</span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal"><b>EP 03</b> Upstream security engineering</span>
+          <h1 class="title" style="font-size:clamp(2.2rem,5.4vw,4.2rem)"><span class="split">Open Source &amp;</span><br><em class="split">Security Ecosystems</em></h1>
+          <p class="lead reveal" style="background:color-mix(in srgb,var(--paper) 72%,transparent);padding:10px 16px;border-radius:16px">Production patches to enterprise cybersecurity frameworks, 150+ CI/CD verification gates and collaboration with global maintainers.</p>
         </div>
-
-        <div class="lg:col-span-4 hidden lg:flex justify-end">
-          <div class="tilt-card p-4 max-w-xs border border-white/10 backdrop-blur-xl">
-            <img src="./hero_opensource.png" alt="Open Source Cyber Visual" class="rounded-xl w-full object-cover opacity-85 hover:opacity-100 transition-opacity" loading="lazy">
-            <div class="mt-3 text-center">
-              <span class="text-[11px] font-mono text-cyan-400/80">3D Torus Knot &middot; CI Orbit</span>
-            </div>
-          </div>
-        </div>
-
+        <div class="hero-visual"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- OWASP DEFECTDOJO SPOTLIGHT ─────────────────────────────────────────── -->
-  <section class="py-10 pb-20 px-6 relative z-10">
-    <div class="max-w-6xl mx-auto">
-      
-      <div class="tilt-card p-8 sm:p-12 mb-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          <!-- Left: Narrative Breakdown -->
-          <div class="lg:col-span-7">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="tech-pill tech-pill-emerald text-xs">
-                <i class="fas fa-shield-halved mr-1"></i>OWASP Foundation
-              </span>
-              <span class="tech-pill text-xs">django-DefectDojo</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs font-bold">
-                <i class="fas fa-check-double"></i> PR #14754 MERGED
-              </span>
+    <section class="section band" style="padding-top:56px">
+      <div class="wrap">
+        <article class="panel reveal" style="margin-bottom:80px">
+          <div class="grid" style="grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:start" id="dojo-grid">
+            <div>
+              <div class="tags" style="margin-bottom:14px"><span class="tag mint">🛡 OWASP Foundation</span><span class="tag">django-DefectDojo</span><span class="tag solid-pink">✔ PR #14754 MERGED</span></div>
+              <h2 class="title" style="font-size:clamp(1.8rem,4vw,2.7rem)">OWASP DefectDojo upstream contribution</h2>
+              <p class="mono" style="margin:14px 0 18px;font-size:.82rem;font-weight:600;color:var(--violet)">Enterprise vulnerability management · core Django backend filter patch</p>
+              <p>DefectDojo is a premier open-source application vulnerability correlation and security orchestration tool used by DevSecOps teams worldwide.</p>
+              <p style="margin:12px 0 22px">API consumers couldn't query findings by exact temporal boundaries. I engineered the missing <code class="mono">django-filter</code> timestamp logic across the core API finding endpoints: range filtering and date-boundary lookups so automated vulnerability ingest pipelines can sync precisely.</p>
+              <div class="grid g3" style="gap:14px;margin-bottom:24px">
+                <div class="panel stat mint" style="padding:16px"><div class="num" style="font-size:1.8rem"><span data-counter="150" data-suffix="+">150+</span></div><div class="lbl" style="margin:2px 0 0;font-size:.68rem">CI/CD tests passed</div></div>
+                <div class="panel stat sky" style="padding:16px"><div class="num" style="font-size:1.8rem">3,400+</div><div class="lbl" style="margin:2px 0 0;font-size:.68rem">GitHub stars</div></div>
+                <div class="panel stat pink" style="padding:16px"><div class="num" style="font-size:1.8rem">#14754</div><div class="lbl" style="margin:2px 0 0;font-size:.68rem">Merged PR</div></div>
+              </div>
+              <a href="https://github.com/DefectDojo/django-DefectDojo/pull/14754" target="_blank" rel="noopener noreferrer" class="btn">Inspect merged PR #14754 ↗</a>
             </div>
-
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4">
-              OWASP DefectDojo Upstream Contribution
-            </h2>
-
-            <p class="text-cyan-400 font-mono text-xs font-semibold mb-6">
-              Enterprise Vulnerability Management &middot; Core Django Backend Filter Patch
-            </p>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              DefectDojo is the premier open-source application vulnerability correlation and security orchestration tool utilized by Fortune 500 enterprises and DevSecOps teams worldwide.
-            </p>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              API consumers were previously restricted when querying findings by exact temporal boundaries. I engineered missing <code class="text-cyan-300 font-mono">django-filter</code> timestamp logic across the core API finding endpoints, introducing range filtering and date-boundary lookups that permit automated vulnerability ingest pipelines to sync precisely.
-            </p>
-
-            <div class="grid grid-cols-3 gap-4 mb-8">
-              <div class="p-4 rounded-xl bg-slate-900/80 border border-white/5 text-center">
-                <p class="font-mono text-2xl font-bold text-emerald-400" data-counter="150" data-suffix="+">150+</p>
-                <p class="text-[11px] font-mono text-slate-400 mt-1">CI/CD Tests Passed</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-900/80 border border-white/5 text-center">
-                <p class="font-mono text-2xl font-bold text-cyan-400">3,400+</p>
-                <p class="text-[11px] font-mono text-slate-400 mt-1">GitHub Stars</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-900/80 border border-white/5 text-center">
-                <p class="font-mono text-2xl font-bold text-indigo-400">#14754</p>
-                <p class="text-[11px] font-mono text-slate-400 mt-1">Merged Pull Request</p>
-              </div>
-            </div>
-
-            <a href="https://github.com/DefectDojo/django-DefectDojo/pull/14754" target="_blank" rel="noopener noreferrer" class="btn-magnetic-primary text-xs py-2.5 px-5">
-              <i class="fab fa-github"></i>
-              <span>Inspect Merged Pull Request #14754</span>
-              <i class="fas fa-external-link-alt text-[10px] ml-1"></i>
-            </a>
-          </div>
-
-          <!-- Right: Code Terminal Window -->
-          <div class="lg:col-span-5">
-            <div class="terminal-window">
-              <div class="terminal-header">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-                  <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                </div>
-                <span class="text-xs text-slate-400 font-mono">dojo/finding/queries.py</span>
-                <span class="text-[10px] text-emerald-400 font-mono font-bold">MERGED</span>
-              </div>
-              <div class="p-5 font-mono text-xs leading-relaxed text-slate-300 overflow-x-auto">
-                <div class="text-slate-500">// Nasor's timestamp filter implementation</div>
-                <div class="text-indigo-400 mt-2">class <span class="text-cyan-300">FindingFilter</span>(FilterSet):</div>
-                <div class="pl-4 text-slate-300">created = <span class="text-amber-300">DateTimeFromToRangeFilter</span>(</div>
-                <div class="pl-8 text-slate-400">field_name=<span class="text-emerald-300">'date'</span></div>
-                <div class="pl-4">)</div>
-                <div class="pl-4 text-slate-300">created_before = <span class="text-amber-300">DateTimeFilter</span>(</div>
-                <div class="pl-8 text-slate-400">field_name=<span class="text-emerald-300">'date'</span>,</div>
-                <div class="pl-8 text-slate-400">lookup_expr=<span class="text-emerald-300">'lte'</span></div>
-                <div class="pl-4">)</div>
-                <div class="pl-4 text-slate-300">created_after = <span class="text-amber-300">DateTimeFilter</span>(</div>
-                <div class="pl-8 text-slate-400">field_name=<span class="text-emerald-300">'date'</span>,</div>
-                <div class="pl-8 text-slate-400">lookup_expr=<span class="text-emerald-300">'gte'</span></div>
-                <div class="pl-4">)</div>
-                <div class="mt-4 pt-3 border-t border-white/5 text-[11px] text-emerald-400">
-                  <i class="fas fa-check-circle mr-1"></i> 150+ Matrix Tests &middot; Upstream Rebase Clean
-                </div>
-              </div>
+            <div class="code" role="img" aria-label="Python code excerpt of the FindingFilter timestamp filters">
+              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>dojo/finding/queries.py</span><span>MERGED</span></div>
+<pre><span class="c"># Nasor's timestamp filter implementation</span>
+<span class="k">class</span> <span class="t">FindingFilter</span>(FilterSet):
+    created = <span class="f">DateTimeFromToRangeFilter</span>(
+        field_name=<span class="s">'date'</span>
+    )
+    created_before = <span class="f">DateTimeFilter</span>(
+        field_name=<span class="s">'date'</span>,
+        lookup_expr=<span class="s">'lte'</span>
+    )
+    created_after = <span class="f">DateTimeFilter</span>(
+        field_name=<span class="s">'date'</span>,
+        lookup_expr=<span class="s">'gte'</span>
+    )</pre>
+              <div class="ok">✔ 150+ matrix tests · upstream rebase clean</div>
             </div>
           </div>
+        </article>
 
+        <div class="section-head">
+          <span class="eyebrow pop"><b>CI</b> Verification telemetry</span>
+          <h2 class="title"><span class="split">Upstream CI/CD <em>Pipeline</em></span></h2>
+          <p class="lead">Every commit to DefectDojo clears a gauntlet of 150+ parallel validation gates before maintainer approval.</p>
+        </div>
+        <div class="grid g4 steps" style="margin-bottom:96px">
+          <div class="panel step hoverable reveal"><span class="no">01</span><span class="st">✔ Passed</span><h3>Pre-Commit &amp; Linting</h3><p>Black formatter, Flake8 style compliance, isort import alignment and git hygiene hooks.</p></div>
+          <div class="panel step hoverable reveal sky"><span class="no">02</span><span class="st">✔ Passed</span><h3>PyTest Matrix (150+)</h3><p>Multi-version Python (3.10, 3.11) &amp; Django matrix validating filters against simulated finding queries.</p></div>
+          <div class="panel step hoverable reveal pink"><span class="no">03</span><span class="st">✔ Passed</span><h3>Security &amp; VAPT Scans</h3><p>Bandit static analysis, SonarQube quality gates and dependency vulnerability audits.</p></div>
+          <div class="panel step hoverable reveal sun"><span class="no">04</span><span class="st" style="color:var(--violet)">⇄ Merged</span><h3>Maintainer Sign-Off</h3><p>Reviewed and approved by core maintainers, rebased onto main and shipped in enterprise releases.</p></div>
+        </div>
+
+        <div class="section-head">
+          <span class="eyebrow pop"><b>♥</b> Community impact</span>
+          <h2 class="title"><span class="split">Leadership &amp; <em>Volunteering</em></span></h2>
+        </div>
+        <div class="grid g2">
+          <article class="panel hoverable reveal"><div class="edu"><div class="ico">⚡</div><div>
+            <span class="tag sun">Executive Committee</span><h3>Treasurer · IEEE Student Branch JU</h3><p class="when">Feb 2026 – Present (active member since Nov 2023)</p>
+            <p class="d">Managing budgeting, sponsorship audits and operational allocations for major departmental hackathons, tech seminars and competitive-programming bootcamps at Jahangirnagar University.</p></div></div></article>
+          <article class="panel hoverable reveal sky"><div class="edu"><div class="ico" style="background:var(--sky)">🤝</div><div>
+            <span class="tag">Youth empowerment</span><h3>Volunteer · Futurenation</h3><p class="when">Apr 2026 – Present · UNDP &amp; Grameenphone</p>
+            <p class="d">Volunteering in nationwide initiatives providing digital literacy, technical skill training and career-readiness frameworks for youth across Bangladesh under the United Nations Development Programme.</p></div></div></article>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- ANIMATED VISUAL CI/CD PIPELINE TRACKER ──────────────────────────── -->
-      <div class="mb-20">
-        <div class="text-center mb-12">
-          <span class="tech-pill tech-pill-cyan mb-2">Verification Telemetry</span>
-          <h2 class="font-display text-3xl font-extrabold text-white">
-            Upstream CI/CD <span class="gradient-text">Verification Pipeline</span>
-          </h2>
-          <p class="text-slate-400 text-sm max-w-xl mx-auto mt-2">
-            Every commit to DefectDojo must clear a gauntlet of 150+ parallel validation gates prior to maintainer approval.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-          <!-- Step 1 -->
-          <div class="pipeline-step active">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono text-xs font-bold">01</span>
-              <span class="text-emerald-400 text-xs font-mono"><i class="fas fa-check mr-1"></i>Passed</span>
-            </div>
-            <h3 class="font-display font-bold text-white text-base mb-1">Pre-Commit &amp; Linting</h3>
-            <p class="text-slate-400 text-xs leading-relaxed">
-              Black code formatter, Flake8 style compliance, isort import alignment, and git hygiene hooks.
-            </p>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="pipeline-step active">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono text-xs font-bold">02</span>
-              <span class="text-emerald-400 text-xs font-mono"><i class="fas fa-check mr-1"></i>Passed</span>
-            </div>
-            <h3 class="font-display font-bold text-white text-base mb-1">PyTest Matrix (150+)</h3>
-            <p class="text-slate-400 text-xs leading-relaxed">
-              Multi-version Python (3.10, 3.11) &amp; Django test matrix validating filter parameters against simulated finding queries.
-            </p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="pipeline-step active">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono text-xs font-bold">03</span>
-              <span class="text-emerald-400 text-xs font-mono"><i class="fas fa-check mr-1"></i>Passed</span>
-            </div>
-            <h3 class="font-display font-bold text-white text-base mb-1">Security &amp; VAPT Scans</h3>
-            <p class="text-slate-400 text-xs leading-relaxed">
-              Bandit static analysis, SonarQube quality gates, and dependency vulnerability audits.
-            </p>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="pipeline-step active">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-mono text-xs font-bold">04</span>
-              <span class="text-purple-400 text-xs font-mono font-bold"><i class="fas fa-code-merge mr-1"></i>Merged</span>
-            </div>
-            <h3 class="font-display font-bold text-white text-base mb-1">Maintainer Sign-Off</h3>
-            <p class="text-slate-400 text-xs leading-relaxed">
-              Reviewed and approved by core maintainers; rebased onto main and shipped into enterprise releases.
-            </p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- LEADERSHIP & COMMUNITY ENGAGEMENTS ──────────────────────────────── -->
-      <div>
-        <div class="text-center mb-12">
-          <span class="tech-pill tech-pill-cyan mb-2">Community Impact</span>
-          <h2 class="font-display text-3xl font-extrabold text-white">
-            Leadership &amp; <span class="gradient-text">Volunteering</span>
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-          <!-- IEEE Student Branch JU -->
-          <div class="tilt-card p-8">
-            <div class="flex items-start gap-5">
-              <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-2xl flex items-center justify-center flex-shrink-0 translate-z-sm">
-                ⚡
-              </div>
-              <div>
-                <span class="tech-pill text-xs mb-2">Executive Committee</span>
-                <h3 class="font-display text-xl font-bold text-white">Treasurer &middot; IEEE Student Branch JU</h3>
-                <p class="text-slate-400 font-mono text-xs mt-1">Feb 2026 &ndash; Present (Active Member since Nov 2023)</p>
-                <p class="text-slate-300 text-sm mt-3 leading-relaxed">
-                  Managing financial budgeting, sponsorship audits, and operational allocations for major departmental hackathons, tech seminars, and competitive programming bootcamps at Jahangirnagar University.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Futurenation (UNDP & Grameenphone) -->
-          <div class="tilt-card p-8">
-            <div class="flex items-start gap-5">
-              <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-2xl flex items-center justify-center flex-shrink-0 translate-z-sm">
-                🤝
-              </div>
-              <div>
-                <span class="tech-pill tech-pill-cyan text-xs mb-2">Youth Empowerment</span>
-                <h3 class="font-display text-xl font-bold text-white">Volunteer &middot; Futurenation</h3>
-                <p class="text-slate-400 font-mono text-xs mt-1">Apr 2026 &ndash; Present &middot; UNDP &amp; Grameenphone</p>
-                <p class="text-slate-300 text-sm mt-3 leading-relaxed">
-                  Volunteering in nationwide initiatives providing digital literacy, technical skill training, and career readiness frameworks for youth across Bangladesh under the United Nations Development Programme.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FOOTER ─────────────────────────────────────────────────────────────── -->
-  <footer class="py-10 px-6 border-t border-white/5 relative z-10 bg-slate-950/80">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-      <p>&copy; 2026 <span class="text-white font-semibold">Nasor Hidar</span> &middot; Open Source Upstream Contributor</p>
-      <div class="flex items-center gap-6">
-        <a href="index.html" class="hover:text-white transition-colors">Home</a>
-        <a href="projects.html" class="hover:text-cyan-400 transition-colors">Projects</a>
-        <a href="achievements.html" class="hover:text-amber-400 transition-colors">Achievements</a>
-        <a href="Nasor_Hidar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Resume</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="nav.js"></script>
-  <script type="module" src="scene3d.js"></script>
-  <script src="script.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="scene.js"></script>
 </body>
 </html>

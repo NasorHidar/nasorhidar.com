@@ -3,437 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Technical Projects by Nasor Hidar — Krishi Bondhu AI, ChatNest AES-256, SkillCurrency Django RBAC, YOLO Mosquito Detection, and CPU Queue Simulator.">
-  <title>Projects | Nasor Hidar · Software Engineer</title>
-
-  <!-- Open Graph -->
+  <meta name="description" content="Projects by Nasor Hidar: Krishi Bondhu AI (NASA Space Apps Galactic Problem Solver), ChatNest (AES-256 E2EE chat), SkillCurrency (Django FinTech), mosquito detection (YOLO), CPU queue simulator.">
+  <title>Projects | Nasor Hidar</title>
   <meta property="og:title" content="Projects | Nasor Hidar">
-  <meta property="og:description" content="Production-grade systems, AI research, and usable privacy applications built by Nasor Hidar.">
-  <meta property="og:image" content="./preview.png">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-
-  <!-- CDNs: Tailwind, FontAwesome -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Custom Stylesheet -->
+  <meta property="og:description" content="Production systems and intelligent architectures: multi-agent AI, encrypted real-time messaging, FinTech escrow and computer vision.">
+  <meta property="og:image" content="https://nasorhidar.com/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#c7c1ff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;600&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Importmap for Three.js ES Module -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
-<body data-scene="projects" class="bg-[#06070d] text-slate-100 selection:bg-cyan-500 selection:text-slate-950">
+<body data-scene="projects">
 
-  <!-- 3D WebGL Background Canvas -->
-  <canvas id="webgl-canvas"></canvas>
+  <canvas id="stage" aria-hidden="true"></canvas>
 
-  <!-- Cyber Spatial Grid Overlay -->
-  <div class="cyber-grid-overlay"></div>
+  <main>
+    <section class="hero inner">
+      <div class="speed-lines" aria-hidden="true"></div>
+      <span class="deco kanji" style="right:3%;bottom:6px;font-size:8rem" data-speed="0.2" aria-hidden="true">作品</span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal"><b>EP 02</b> Creations</span>
+          <h1 class="title" style="font-size:clamp(2.2rem,5.4vw,4.2rem)"><span class="split">Production Systems &amp;</span><br><em class="split">Intelligent Architectures</em></h1>
+          <p class="lead reveal" style="background:color-mix(in srgb,var(--paper) 72%,transparent);padding:10px 16px;border-radius:16px">From multi-agent climate decision algorithms to end-to-end encrypted WebSocket messaging and role-governed financial platforms.</p>
+        </div>
+        <div class="hero-visual"></div>
+      </div>
+    </section>
 
-  <!-- PAGE HEADER & HERO ─────────────────────────────────────────────────── -->
-  <section class="relative pt-36 pb-16 px-6 z-10 overflow-hidden">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <div class="lg:col-span-8">
-          <div class="hero-animate inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 text-cyan-400 text-xs font-mono font-medium mb-6 backdrop-blur-md">
-            <i class="fas fa-cubes-stacked text-xs"></i>
-            <span>Engineering Showcase</span>
-          </div>
-
-          <h1 class="hero-animate font-display text-5xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-            Production Systems &amp;<br>
-            <span class="gradient-text">Intelligent Architectures</span>
-          </h1>
-
-          <p class="hero-animate text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-            From multi-agent climate decision algorithms to end-to-end encrypted WebSocket messaging and role-governed financial platforms.
-          </p>
+    <section class="section band" style="padding-top:56px">
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip active" data-filter="all" aria-pressed="true">✦ All projects</button>
+          <button class="chip" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          <button class="chip" data-filter="ai" aria-pressed="false">AI &amp; Vision</button>
+          <button class="chip" data-filter="security" aria-pressed="false">Security &amp; Privacy</button>
+          <button class="chip" data-filter="systems" aria-pressed="false">Systems &amp; OS</button>
         </div>
 
-        <div class="lg:col-span-4 hidden lg:flex justify-end">
-          <div class="tilt-card p-4 max-w-xs border border-white/10 backdrop-blur-xl">
-            <img src="./hero_projects.png" alt="Projects Cyber Visual" class="rounded-xl w-full object-cover opacity-85 hover:opacity-100 transition-opacity" loading="lazy">
-            <div class="mt-3 text-center">
-              <span class="text-[11px] font-mono text-cyan-400/80">3D Spatial Matrix Active</span>
+        <div class="stack" style="--gap:44px">
+          <!-- 1 Krishi Bondhu -->
+          <article data-category="ai fullstack" class="panel project reveal">
+            <div>
+              <div class="tags" style="margin-bottom:14px"><span class="tag mint">NASA Space Apps Challenge 2026</span><span class="tag">Team Nokkhotro</span><span class="tag sun">🏆 Galactic Problem Solver</span></div>
+              <h2>Krishi Bondhu AI</h2>
+              <p class="sub">Human-Centered AI · Multi-Agent Systems · Climate-Resilient Agriculture</p>
+              <p>A multi-agent decision-support platform that helps smallholder farmers navigate climate volatility. It combines satellite earth observations, real-time soil data and multi-agent coordination to predict crop viability, optimize fertilizer allocation and schedule climate-resilient crop rotations.</p>
+              <ul class="bullets">
+                <li>Multi-agent architecture splitting work between soil heuristics, weather intelligence and economic risk modeling.</li>
+                <li>Recognized globally as a <b>Galactic Problem Solver</b> at NASA Space Apps Challenge 2026.</li>
+              </ul>
+              <div class="tags"><span class="tag sky">Python</span><span class="tag sky">Multi-Agent Systems</span><span class="tag sky">Scikit-Learn</span><span class="tag sky">FastAPI</span><span class="tag sky">Satellite API</span><span class="tag sky">Pandas</span></div>
             </div>
-          </div>
-        </div>
+            <div class="badge-card"><div class="big">🌾</div><h4>Climate AI Platform</h4><p>Multi-agent decision support</p><div class="sep">🏆 Galactic Problem Solver Award</div></div>
+          </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- FILTER CONTROLS ────────────────────────────────────────────────────── -->
-  <section class="pb-10 px-6 relative z-10">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex flex-wrap items-center gap-2.5 p-2 rounded-2xl bg-slate-950/60 border border-white/10 backdrop-blur-xl max-w-fit">
-        <button data-filter="all" class="interactive-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all bg-indigo-600 text-white border border-indigo-500 active">
-          All Projects
-        </button>
-        <button data-filter="fullstack" class="interactive-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all bg-slate-900/60 text-slate-400 hover:text-white border border-white/10">
-          Full-Stack
-        </button>
-        <button data-filter="ai" class="interactive-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all bg-slate-900/60 text-slate-400 hover:text-white border border-white/10">
-          AI &amp; Vision
-        </button>
-        <button data-filter="security" class="interactive-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all bg-slate-900/60 text-slate-400 hover:text-white border border-white/10">
-          Security &amp; Privacy
-        </button>
-        <button data-filter="systems" class="interactive-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all bg-slate-900/60 text-slate-400 hover:text-white border border-white/10">
-          Systems &amp; OS
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS SHOWCASE GALLERY ──────────────────────────────────────────── -->
-  <section class="py-10 pb-28 px-6 relative z-10">
-    <div class="max-w-6xl mx-auto space-y-12">
-
-      <!-- PROJECT 1: Krishi Bondhu AI -->
-      <div data-category="ai fullstack" class="project-card tilt-card p-8 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="tech-pill tech-pill-emerald text-xs">NASA Space Apps Challenge 2026</span>
-              <span class="tech-pill text-xs">Team Nokkhotro</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 font-mono text-xs font-bold">
-                <i class="fas fa-award"></i> Galactic Problem Solver
-              </span>
+          <!-- 2 ChatNest -->
+          <article data-category="fullstack security" class="panel project flip-layout reveal pink">
+            <div class="device">
+              <div class="bar"><i></i><i></i><i></i><span>ChatNest · AES-256 E2EE Socket Hub</span></div>
+              <img src="chatnest_preview_1777009619710.png" alt="ChatNest messaging interface preview" loading="lazy">
             </div>
-            
-            <h2 class="font-display text-3xl font-bold text-white mb-3">
-              Krishi Bondhu AI
-            </h2>
-            <p class="text-cyan-400 font-mono text-xs mb-4">
-              Human-Centered AI &middot; Multi-Agent Systems &middot; Climate-Resilient Agriculture
-            </p>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              A comprehensive multi-agent decision-support platform designed to assist smallholder farmers in navigating climate volatility. Combines satellite earth observations, real-time soil data, and multi-agent coordination models to predict crop viability, optimize fertilizer allocation, and schedule climate-resilient crop rotations.
-            </p>
-
-            <div class="space-y-2 mb-6 text-xs text-slate-400 font-mono">
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Synthesized multi-agent architecture dividing tasks between soil heuristics, weather intelligence, and economic risk modeling.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Recognized globally as a <strong class="text-white">Galactic Problem Solver</strong> in the prestigious NASA Space Apps Challenge 2026.</span>
-              </div>
+            <div>
+              <div class="tags" style="margin-bottom:14px"><span class="tag sky">MERN · Socket.io</span><span class="tag">AES-256 routing</span><span class="tag solid-pink">🔒 100+ WebSocket concurrency</span></div>
+              <h2>ChatNest</h2>
+              <p class="sub">Real-time end-to-end encrypted messaging application</p>
+              <p>A high-performance secure messaging platform built with the MERN stack and Socket.IO. Stateless JWT authentication, rotating refresh tokens and client-side AES-256 encryption keep every active room confidential.</p>
+              <ul class="bullets">
+                <li>Stress-tested <b>100+ concurrent WebSocket connections</b> with zero packet drop and sub-40ms broadcast latency.</li>
+                <li>Stateless JWT in secure httpOnly cookies to neutralize XSS-based token exfiltration.</li>
+              </ul>
+              <div class="row"><a href="https://github.com/NasorHidar/ChatNest" target="_blank" rel="noopener noreferrer" class="btn sm">View on GitHub ↗</a><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Socket.io</span></div>
             </div>
+          </article>
 
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-              <span class="tech-pill tech-pill-cyan">Python</span>
-              <span class="tech-pill tech-pill-cyan">Multi-Agent Systems</span>
-              <span class="tech-pill tech-pill-cyan">Scikit-Learn</span>
-              <span class="tech-pill tech-pill-cyan">FastAPI</span>
-              <span class="tech-pill tech-pill-cyan">Satellite API</span>
-              <span class="tech-pill tech-pill-cyan">Pandas</span>
+          <!-- 3 SkillCurrency -->
+          <article data-category="fullstack security" class="panel project reveal sky">
+            <div>
+              <div class="tags" style="margin-bottom:14px"><span class="tag">Django · PostgreSQL</span><span class="tag mint">Production deployed</span><span class="tag solid-ink">🛡 3-Tier RBAC</span></div>
+              <h2>SkillCurrency</h2>
+              <p class="sub">Scalable FinTech &amp; career exchange hub with ACID integrity</p>
+              <p>A financial marketplace and skills hub on Django and PostgreSQL. A strict 3-tier Role-Based Access Control matrix (Admin, Skilled Provider, Client), atomic ACID transactions for milestone escrow, and ORM query optimization with <code class="mono">select_related</code> and <code class="mono">prefetch_related</code>.</p>
+              <ul class="bullets">
+                <li>Atomic escrow settlement keeps state consistent across concurrent multi-user balance updates.</li>
+                <li>Cut database read latency by 65% via compound indexes and query reduction.</li>
+              </ul>
+              <div class="row"><a href="https://github.com/NasorHidar/SkillCurrency" target="_blank" rel="noopener noreferrer" class="btn sm">Source code ↗</a><a href="https://nasorhidar.github.io/SkillCurrency/" target="_blank" rel="noopener noreferrer" class="btn sm sun">🌐 Live demo</a><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">ACID</span></div>
             </div>
-          </div>
+            <div class="badge-card"><div class="big">💱</div><h4>FinTech Escrow Core</h4><p>ORM optimization · 3-tier RBAC</p><div class="sep"><a class="link-u" href="https://nasorhidar.github.io/SkillCurrency/" target="_blank" rel="noopener noreferrer">Visit deployment →</a></div></div>
+          </article>
 
-          <div class="lg:col-span-4 flex flex-col items-center justify-center h-full">
-            <div class="w-full p-6 rounded-2xl bg-slate-900/80 border border-white/10 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-3xl flex items-center justify-center mx-auto mb-4">
-                🌾
-              </div>
-              <p class="font-display font-bold text-white text-lg">Climate AI Platform</p>
-              <p class="text-slate-400 font-mono text-xs mt-1">Multi-Agent Decision Support</p>
-              <div class="mt-4 pt-4 border-t border-white/10">
-                <span class="text-xs font-mono text-amber-400 font-semibold">Galactic Problem Solver Award</span>
-              </div>
+          <!-- 4 Mosquito -->
+          <article data-category="ai systems" class="panel project reveal mint">
+            <div>
+              <div class="tags" style="margin-bottom:14px"><span class="tag sky">Ongoing thesis research</span><span class="tag">IIT, Jahangirnagar University</span><span class="tag solid-ink">🔬 Computer Vision · YOLO</span></div>
+              <h2>Real-Time Mosquito Species Detection</h2>
+              <p class="sub">Edge computer vision · vector-borne disease alerting system</p>
+              <p>An active computer-vision research project on automated detection and multi-class taxonomic identification of disease-vector mosquitoes (e.g. <i>Aedes aegypti</i>, <i>Anopheles</i>). State-of-the-art YOLO architectures tuned for low-latency inference on edge devices, aimed at epidemiological risk forecasting in Bangladesh.</p>
+              <ul class="bullets">
+                <li>Building specialized morphological annotation datasets and training custom bounding-box detectors.</li>
+                <li>Targeting real-time edge processing for automated field traps and public-health surveillance telemetry.</li>
+              </ul>
+              <div class="tags"><span class="tag sky">YOLOv8</span><span class="tag sky">OpenCV</span><span class="tag sky">PyTorch / TensorFlow</span><span class="tag sky">Image Augmentation</span><span class="tag sky">Edge AI</span></div>
             </div>
-          </div>
+            <div class="badge-card"><div class="big">🦟</div><h4>Thesis Research</h4><p>Vector identification &amp; alerting</p><div class="sep">Jahangirnagar University</div></div>
+          </article>
+
+          <!-- 5 Queue -->
+          <article data-category="systems" class="panel project reveal sun">
+            <div>
+              <div class="tags" style="margin-bottom:14px"><span class="tag">Operating Systems · Simulator</span><span class="tag solid-ink">📊 Real-time Gantt benchmarking</span></div>
+              <h2>Customer Queue Management System</h2>
+              <p class="sub">CPU scheduling simulator · 5 preemptive &amp; non-preemptive algorithms</p>
+              <p>An interactive OS scheduling benchmark suite in Python and Tkinter. It simulates and visualizes process timelines, context switches, wait times and turnaround times across FCFS, SJF, Round Robin and Priority scheduling with color-coded Gantt charts.</p>
+              <ul class="bullets">
+                <li>Real-time validation of Average Waiting Time (AWT) and Average Turnaround Time (TAT).</li>
+                <li>Responsive Tkinter canvas rendering dynamic timeline blocks and exportable analytical summaries.</li>
+              </ul>
+              <div class="row"><a href="https://github.com/NasorHidar/Customer-Queue-Management-System" target="_blank" rel="noopener noreferrer" class="btn sm">View repository ↗</a><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">OS Algorithms</span><span class="tag">Gantt Visualizer</span></div>
+            </div>
+            <div class="badge-card"><div class="big">📊</div><h4>CPU Queue Sim</h4><p>FCFS · SJF · RR · Priority</p><div class="sep">5 algorithms benchmarked</div></div>
+          </article>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- PROJECT 2: ChatNest -->
-      <div data-category="fullstack security" class="project-card tilt-card p-8 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <!-- Visual: 3D Angled Browser Frame using chatnest_preview_1777009619710.png -->
-          <div class="lg:col-span-5 order-2 lg:order-1">
-            <div class="device-3d-frame group">
-              <!-- Window Chrome Header -->
-              <div class="bg-slate-900 px-4 py-2.5 flex items-center gap-2 border-b border-white/10">
-                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                <span class="text-[11px] font-mono text-slate-400 ml-2">ChatNest &middot; AES-256 E2EE Socket Hub</span>
-              </div>
-              <div class="relative overflow-hidden bg-slate-950">
-                <img src="./chatnest_preview_1777009619710.png" alt="ChatNest UI Preview" class="w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-              </div>
-            </div>
-          </div>
-
-          <!-- Info & Details -->
-          <div class="lg:col-span-7 order-1 lg:order-2">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="tech-pill tech-pill-cyan text-xs">MERN &middot; Socket.io</span>
-              <span class="tech-pill text-xs">AES-256 Routing</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-300 font-mono text-xs font-bold">
-                <i class="fas fa-lock"></i> 100+ WebSocket Concurrency
-              </span>
-            </div>
-
-            <h2 class="font-display text-3xl font-bold text-white mb-3">
-              ChatNest
-            </h2>
-            <p class="text-cyan-400 font-mono text-xs mb-4">
-              Real-Time End-to-End Encrypted Messaging Application
-            </p>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              A high-performance secure messaging platform constructed with the MERN stack and Socket.IO. Engineered with stateless JWT authentication, rotating refresh tokens, and client-side AES-256 encryption ensuring cryptographic confidentiality across all active communication rooms.
-            </p>
-
-            <div class="space-y-2 mb-6 text-xs text-slate-400 font-mono">
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Stress-tested and verified <strong class="text-white">100+ concurrent WebSocket connections</strong> with zero packet drop and sub-40ms broadcast latency.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Configured stateless JWT stored in secure httpOnly cookies to neutralize XSS-based token exfiltration.</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/5">
-              <a href="https://github.com/NasorHidar/ChatNest" target="_blank" rel="noopener noreferrer" class="btn-magnetic-primary text-xs py-2 px-4">
-                <i class="fab fa-github"></i>
-                <span>View GitHub Repository</span>
-              </a>
-              <span class="tech-pill">React.js</span>
-              <span class="tech-pill">Node.js</span>
-              <span class="tech-pill">Express</span>
-              <span class="tech-pill">MongoDB</span>
-              <span class="tech-pill">Socket.io</span>
-              <span class="tech-pill">AES-256</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- PROJECT 3: SkillCurrency -->
-      <div data-category="fullstack security" class="project-card tilt-card p-8 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="tech-pill text-xs">Django &middot; PostgreSQL</span>
-              <span class="tech-pill tech-pill-emerald text-xs">Production Deployed</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 font-mono text-xs font-bold">
-                <i class="fas fa-shield"></i> 3-Tier RBAC Architecture
-              </span>
-            </div>
-
-            <h2 class="font-display text-3xl font-bold text-white mb-3">
-              SkillCurrency
-            </h2>
-            <p class="text-cyan-400 font-mono text-xs mb-4">
-              Scalable FinTech &amp; Career Exchange Hub with ACID Integrity
-            </p>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              A comprehensive financial marketplace and skills hub built on Django and PostgreSQL. Features a strict 3-tier Role-Based Access Control matrix (Admin, Skilled Provider, Client), atomic ACID transactions for milestone escrow protection, and query optimization via Django ORM (<code class="text-cyan-300">select_related</code> and <code class="text-cyan-300">prefetch_related</code>).
-            </p>
-
-            <div class="space-y-2 mb-6 text-xs text-slate-400 font-mono">
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Engineered atomic escrow settlement modules guaranteeing state consistency across concurrent multi-user balance updates.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Optimized database read latency by 65% via compound indexes and query reduction.</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/5">
-              <a href="https://github.com/NasorHidar/SkillCurrency" target="_blank" rel="noopener noreferrer" class="btn-magnetic-primary text-xs py-2 px-4">
-                <i class="fab fa-github"></i>
-                <span>Source Code</span>
-              </a>
-              <a href="https://nasorhidar.github.io/SkillCurrency/" target="_blank" rel="noopener noreferrer" class="btn-magnetic-secondary text-xs py-2 px-4">
-                <i class="fas fa-globe text-cyan-400"></i>
-                <span>Live Demo</span>
-              </a>
-              <span class="tech-pill">Django</span>
-              <span class="tech-pill">PostgreSQL</span>
-              <span class="tech-pill">3-Tier RBAC</span>
-              <span class="tech-pill">ACID Transactions</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 flex flex-col justify-center h-full">
-            <div class="w-full p-6 rounded-2xl bg-slate-900/80 border border-white/10 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-3xl flex items-center justify-center mx-auto mb-4">
-                💱
-              </div>
-              <p class="font-display font-bold text-white text-lg">FinTech Escrow Core</p>
-              <p class="text-slate-400 font-mono text-xs mt-1">ORM Optimization &middot; 3-Tier RBAC</p>
-              <div class="mt-4 pt-4 border-t border-white/10">
-                <a href="https://nasorhidar.github.io/SkillCurrency/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cyan-400 hover:underline">
-                  Visit Deployment &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 4: Real-Time Mosquito Species Detection -->
-      <div data-category="ai systems" class="project-card tilt-card p-8 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="tech-pill tech-pill-cyan text-xs">Ongoing Thesis Research</span>
-              <span class="tech-pill text-xs">IIT, Jahangirnagar University</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 font-mono text-xs font-bold">
-                <i class="fas fa-microscope"></i> Computer Vision &middot; YOLO
-              </span>
-            </div>
-
-            <h2 class="font-display text-3xl font-bold text-white mb-3">
-              Real-Time Mosquito Species Detection
-            </h2>
-            <p class="text-cyan-400 font-mono text-xs mb-4">
-              Edge Computer Vision &middot; Vector-Borne Disease Alerting System
-            </p>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              An active computer vision research project focused on automated detection and multi-class taxonomic identification of disease-vector mosquitoes (e.g., Aedes aegypti, Anopheles). Leverages state-of-the-art YOLO architectures optimized for low-latency inference on edge devices, aimed at epidemiological risk forecasting in Bangladesh.
-            </p>
-
-            <div class="space-y-2 mb-6 text-xs text-slate-400 font-mono">
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Constructing specialized morphological annotation datasets and training custom bounding-box detectors.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Targeting real-time edge processing for automated field traps and public health surveillance telemetry.</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-              <span class="tech-pill tech-pill-cyan">YOLOv8</span>
-              <span class="tech-pill tech-pill-cyan">OpenCV</span>
-              <span class="tech-pill tech-pill-cyan">PyTorch / TensorFlow</span>
-              <span class="tech-pill tech-pill-cyan">Image Augmentation</span>
-              <span class="tech-pill tech-pill-cyan">Edge AI</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 flex flex-col justify-center h-full">
-            <div class="w-full p-6 rounded-2xl bg-slate-900/80 border border-white/10 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-3xl flex items-center justify-center mx-auto mb-4">
-                🔬
-              </div>
-              <p class="font-display font-bold text-white text-lg">Thesis Research</p>
-              <p class="text-slate-400 font-mono text-xs mt-1">Vector Identification &amp; Alerting</p>
-              <div class="mt-4 pt-4 border-t border-white/10">
-                <span class="text-xs font-mono text-slate-400">Jahangirnagar University</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 5: Customer Queue Management System -->
-      <div data-category="systems" class="project-card tilt-card p-8 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="tech-pill text-xs">Operating Systems &middot; Simulator</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 font-mono text-xs font-bold">
-                <i class="fas fa-chart-gantt"></i> Real-Time Gantt Benchmarking
-              </span>
-            </div>
-
-            <h2 class="font-display text-3xl font-bold text-white mb-3">
-              Customer Queue Management System
-            </h2>
-            <p class="text-cyan-400 font-mono text-xs mb-4">
-              CPU Scheduling Simulator &middot; 5 Preemptive &amp; Non-Preemptive Algorithms
-            </p>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              An interactive OS scheduling benchmark suite implemented in Python and Tkinter. Accurately simulates and visualizes process execution timelines, context switches, wait times, and turnaround times across First-Come First-Served (FCFS), Shortest Job First (SJF), Round Robin (RR), and Priority Scheduling with dynamic color-coded Gantt chart generation.
-            </p>
-
-            <div class="space-y-2 mb-6 text-xs text-slate-400 font-mono">
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Implemented real-time mathematical validation of Average Waiting Time (AWT) and Average Turnaround Time (TAT).</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-cyan-400">&gt;</span>
-                <span>Engineered responsive Tkinter canvas rendering dynamic timeline blocks and exportable analytical summaries.</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/5">
-              <a href="https://github.com/NasorHidar/Customer-Queue-Management-System" target="_blank" rel="noopener noreferrer" class="btn-magnetic-primary text-xs py-2 px-4">
-                <i class="fab fa-github"></i>
-                <span>View Repository</span>
-              </a>
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">Tkinter</span>
-              <span class="tech-pill">OS Algorithms</span>
-              <span class="tech-pill">Gantt Visualizer</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 flex flex-col justify-center h-full">
-            <div class="w-full p-6 rounded-2xl bg-slate-900/80 border border-white/10 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-teal-400 text-3xl flex items-center justify-center mx-auto mb-4">
-                📊
-              </div>
-              <p class="font-display font-bold text-white text-lg">CPU Queue Sim</p>
-              <p class="text-slate-400 font-mono text-xs mt-1">FCFS &middot; SJF &middot; RR &middot; Priority</p>
-              <div class="mt-4 pt-4 border-t border-white/10">
-                <span class="text-xs font-mono text-teal-300">5 Algorithms Benchmarked</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FOOTER ─────────────────────────────────────────────────────────────── -->
-  <footer class="py-10 px-6 border-t border-white/5 relative z-10 bg-slate-950/80">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-      <p>&copy; 2026 <span class="text-white font-semibold">Nasor Hidar</span> &middot; Three.js Projects Engine</p>
-      <div class="flex items-center gap-6">
-        <a href="index.html" class="hover:text-white transition-colors">Home</a>
-        <a href="open-source.html" class="hover:text-cyan-400 transition-colors">Open Source</a>
-        <a href="achievements.html" class="hover:text-amber-400 transition-colors">Achievements</a>
-        <a href="Nasor_Hidar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Resume</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="nav.js"></script>
-  <script type="module" src="scene3d.js"></script>
-  <script src="script.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="scene.js"></script>
 </body>
 </html>

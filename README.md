@@ -1,43 +1,50 @@
 # Nasor Hidar | Full-Stack Software Engineer · AI & Cybersecurity
 
 <div align="center">
-  <img alt="Three.js WebGL" src="https://img.shields.io/badge/WebGL-Three.js_r160-6366f1?style=for-the-badge&logo=three.js&logoColor=white"/>
+  <img alt="Three.js toon scene" src="https://img.shields.io/badge/3D-Three.js_r160_toon_shading-ff7eb6?style=for-the-badge&logo=three.js&logoColor=white"/>
   <img alt="GSAP 3" src="https://img.shields.io/badge/Motion-GSAP_3_&_ScrollTrigger-88ce02?style=for-the-badge&logo=greensock&logoColor=white"/>
-  <img alt="Lenis Smooth Scroll" src="https://img.shields.io/badge/Scroll-Lenis_Inertia-22d3ee?style=for-the-badge"/>
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-v3-0ea5e9?style=for-the-badge&logo=tailwindcss&logoColor=white"/>
-  <img alt="Zero Build GitHub Pages" src="https://img.shields.io/badge/Deploy-GitHub_Pages_Ready-10b981?style=for-the-badge&logo=github"/>
+  <img alt="Zero build" src="https://img.shields.io/badge/Build-none_·_GitHub_Pages_ready-5cc8ff?style=for-the-badge&logo=github"/>
 </div>
 
 <br/>
 
-An **Awwwards-inspired, high-performance 3D interactive portfolio** built for **Nasor Hidar** (Full-Stack Software Engineer, Machine Learning Researcher, and Usable Cybersecurity Enthusiast). Designed around a **Cyber-Spatial Obsidian** visual identity, the site couples a lightweight zero-build static architecture with a persistent Three.js WebGL spatial engine, Lenis inertia scrolling, GSAP 3 choreography, and real 3D CSS perspective physics.
+An **anime-style 3D portfolio** for **Nasor Hidar**: Full-Stack Software Engineer, Machine Learning researcher and usable-cybersecurity enthusiast. A cel-shaded Three.js sky world (sakura petals, toon clouds, a floating island with a waving chibi Nasor) sits behind manga-panel UI, RPG status cards, trading-card skills and a quest log.
 
 🌍 **Live Website:** [nasorhidar.com](https://nasorhidar.com)  
-📄 **Official Resume:** [Nasor_Hidar_Resume.pdf](./Nasor_Hidar_Resume.pdf)
+📄 **Resume:** [Nasor_Hidar_Resume.pdf](./Nasor_Hidar_Resume.pdf)
+
+> ✅ **Dec 2026:** IT internship at **Al-Arafah Islami Bank PLC** (ICT Division, Head Office, Aug 2026 – Dec 2026) completed.
 
 ---
 
-## 🌌 Architectural Design & 3D Motion System
+## 🌸 Design & Motion System ("Sakura Sky")
 
-### 1. Cyber-Spatial Obsidian Aesthetic
-- **Color Palette:** Deep Obsidian Void (`#06070d`), elevated slate glass (`rgba(15, 23, 42, 0.55)`), electric indigo (`#6366f1`), luminous lavender (`#a78bfa`), cyber cyan (`#22d3ee`), and status emerald (`#10b981`).
-- **Typography:** Architectural display pairing: `Space Grotesk` (headings), `Inter` (body copy), and `JetBrains Mono` (code, metrics, telemetry).
-- **Zero-Build Pipeline:** Pure ES6+ modules with native browser `importmap` support—zero bundler overhead, instant GitHub Pages deployment.
+### Look
+- **Anime sky world:** gradient dawn sky with sun / moon, twinkling stars at night, banded toon clouds and falling sakura petals.
+- **Cel shading:** `MeshToonMaterial` with a 3-step gradient map plus inverted-hull ink outlines on every mesh for the hand-drawn line look.
+- **Manga UI:** thick ink borders, hard offset shadows, halftone corners, speech bubbles, hanko "完了 COMPLETE" stamps, sticker buttons and episode title cards.
+- **Day / Night toggle:** the whole world (sky, fog, light, clouds, lanterns) and the UI palette cross-fade; choice is remembered in `localStorage`.
+- **Type:** Dela Gothic One (display), M PLUS Rounded 1c (body), JetBrains Mono (code).
 
-### 2. Multi-Scene WebGL Engine (`scene3d.js`)
-- **Shared Background Engine:** A single persistent WebGL `<canvas>` fixed across all pages running at 60fps with device pixel ratio capped at `Math.min(window.devicePixelRatio, 2)`.
-- **Automatic Lifecycle Management:** Pauses `requestAnimationFrame` automatically when the browser tab is hidden (`document.hidden`) and recovers smoothly upon refocus.
-- **Page-Specific 3D Formations:**
-  - **Home (`index.html`):** *Interactive Neural-Security Core* — Outer wireframe icosahedron, pulsing cyan octahedron lattice, and dense dodecahedron nucleus surrounded by orbiting encrypted data nodes that dynamically generate proximity connection lines when within Euclidean threshold distance. Mouse parallax smoothly rotates the rig, and scroll depth glides the camera along the Z-axis.
-  - **Projects (`projects.html`):** *Holographic Spatial Planes* — Double perspective grid planes with orbiting project polyhedra reacting to mouse tilt.
-  - **Open Source (`open-source.html`):** *Holographic Cyber Torus Knot* — Wireframe `TorusKnotGeometry` with traveling CI/CD telemetry packets homage to 150+ upstream verification checks.
-  - **Achievements (`achievements.html`):** *Gyroscopic Celestial Constellation* — Triple concentric orbital rings with gimbals rotating at varying angular velocities around a golden milestone core.
+### 3D set pieces (`scene.js`, chosen by `<body data-scene>`)
+| Page | Scene |
+|---|---|
+| Home | Floating sakura island, torii gate, stone lantern and a **chibi Nasor** (glasses, plaid blazer, NASA pin) that waves, blinks, follows the cursor and jumps when clicked |
+| Projects | Five mini sky-islands, one per project (wheat + satellite, chat bubble + lock, spinning coin, YOLO-boxed mosquito, Gantt blocks) |
+| Open Source | Giant torii gate, git-branch ribbons with a travelling "merge" orb, rising paper lanterns |
+| Achievements | Golden trophy, gyroscope rings, orbiting stars, periodic fireworks |
 
-### 3. Tactile 3D Micro-Physics (`script.js` & `styles.css`)
-- **3D Layered Tilt Cards:** Real CSS 3D perspective (`perspective(1100px)`) with cursor-tracking spotlight border shaders powered by dynamic CSS variables (`--mouse-x`, `--mouse-y`) and elevated `translateZ` child layers.
-- **3D Hologram Identity Flip Card:** Interactive double-sided flip card toggling between `./Nasor%20Hidar.jpeg` (front) and `./Avater-Nasor.jpg` (back) with cursor-tracked specular glare lighting.
-- **Kinetic Stat Counters:** GPU-eased numerical counters (`500+` CP solves, `40%` pipeline acceleration, `150+` CI checks, `100+` WebSockets).
-- **Magnetic Controls & Laser Line:** Interactive buttons drawn toward the cursor and a glowing cyan-indigo scroll progress laser line at the top viewport.
+Each set piece is anchored to the page's `.hero-visual` element, so it scrolls away with the page in true perspective.
+
+### Animation (`app.js`)
+- Anime **scene-wipe page transitions** with an "Episode 0X" title card (full card on first visit, quick wipe afterwards).
+- Split-text title drops, scroll-triggered reveals, sticker pops, hanko stamp slam, striped progress bars, kinetic counters, typewriter terminal.
+- Tilt + holo-glare skill cards, flip identity card, magnetic buttons, click sparkle bursts, parallax kanji, auto-hiding nav.
+
+### Robustness
+- Respects `prefers-reduced-motion` (slowed scene, no wipes, content always visible).
+- Content stays visible if JS libraries or WebGL fail (CSS sky fallback).
+- Pauses rendering when the tab is hidden; pixel ratio capped; fewer petals/clouds on mobile.
 
 ---
 
@@ -74,6 +81,13 @@ An **Awwwards-inspired, high-performance 3D interactive portfolio** built for **
 
 ---
 
+## 💼 Experience
+
+- **Al-Arafah Islami Bank PLC: IT Intern, ICT Division (Aug 2026 – Dec 2026, on-site, Dhaka) ✅ completed.** Analyzed enterprise IT infrastructure at Head Office: Core Banking Systems (CBS), secure financial networks and security protocols behind Mobile & Internet Banking.
+- **FlyRank AI: Machine Learning Engineering Intern (Jul 2026 – Sep 2026, remote).** Predictive ML models (Python, Scikit-Learn, TensorFlow) and Pandas/NumPy pipelines that cut dataset preparation time by 40%.
+
+---
+
 ## 🏆 Key Achievements, Honors & Leadership
 
 - **2nd Place, Bangladesh Region (Global Rank 908):** IEEEXtreme 20.0 (Team `JUx404NOTFOUND`, 24-hour global programming marathon).
@@ -92,62 +106,28 @@ An **Awwwards-inspired, high-performance 3D interactive portfolio** built for **
 ## 📂 Repository File Structure
 
 ```text
-├── index.html                           # Home — Hero, 3D Core, Telemetry, Pillars, Experience, 3D Flip Card, Contact
-├── projects.html                        # Projects — Filterable gallery (Krishi Bondhu AI, ChatNest, SkillCurrency, etc.)
-├── open-source.html                     # Open Source — OWASP DefectDojo PR #14754, CI/CD Pipeline Visual Tracker
-├── achievements.html                    # Achievements — IEEEXtreme 20.0 #2 BD, NASA Space Apps, CP Dashboard, Certs
-│
-├── scene3d.js                           # Core Three.js WebGL Engine (ES Module with 4 page presets)
-├── nav.js                               # Floating 3D glassmorphic dock, active route indicator, mobile drawer
-├── script.js                            # Lenis smooth scroll, GSAP choreography, 3D tilt physics, cursor ring
-├── styles.css                           # Cyber-spatial obsidian tokens, 3D depth system, spotlight shaders
-│
-├── Nasor_Hidar_Resume.pdf               # Active Official Resume (downloadable & linked across all routes)
-├── Nasor%20Hidar.jpeg                   # Formal identity portrait (Front face of 3D Flip Card)
-├── Avater-Nasor.jpg                     # Cyber avatar portrait (Back face of 3D Flip Card)
-├── chatnest_preview_1777009619710.png   # ChatNest UI preview in 3D angled device frame
-├── preview.png                          # Social share preview card
-├── hero_projects.png                    # Spatial projects accent visual
-├── hero_opensource.png                  # Spatial open-source accent visual
-└── hero_achievements.png                # Spatial achievements accent visual
+├── index.html / projects.html / open-source.html / achievements.html
+├── styles.css         # design tokens (day/night), manga panels, components, responsive
+├── app.js             # nav/footer injection, page wipes, GSAP choreography, UI behaviours
+├── scene.js           # Three.js toon world + four page set pieces (ES module)
+├── vendor/            # three.module.min.js (r160), BufferGeometryUtils.js, gsap + ScrollTrigger 3.12.5
+├── assets/            # web-optimised portraits used by the flip card
+├── Nasor_Hidar_Resume.pdf
+├── Nasor Hidar.jpeg · Avater-Nasor.jpg   # original full-size photos
+├── chatnest_preview_1777009619710.png    # ChatNest UI screenshot
+└── preview.png        # social share card
 ```
+
+Three.js and GSAP are vendored, so the site has no build step and no runtime CDN dependency besides Google Fonts.
 
 ---
 
-## 💻 Local Development & Verification
+## 💻 Local Development
 
-Because the site leverages standard ES Modules and WebGL, run a lightweight local HTTP server rather than opening files via `file://`:
+ES modules and WebGL need an HTTP server (not `file://`):
 
-### Option A: Python 3 (Recommended)
 ```bash
-python -m http.server 8000
-```
-Then navigate to: `http://localhost:8000`
-
-### Option B: Node.js (npx serve)
-```bash
-npx serve .
+python3 -m http.server 8000
 ```
 
----
-
-## 🛡️ Performance & Accessibility Guarantees
-
-- **Pointer Events Pass-Through:** The WebGL canvas uses `pointer-events: none; z-index: 0;` ensuring text selection, links, and buttons are never blocked.
-- **Mobile Responsive:** Touch devices (`pointer: coarse` or `< 768px`) automatically reduce particle counts by 60%, disable heavy tilt physics, and optimize geometry segments.
-- **Reduced Motion:** Fully adheres to `prefers-reduced-motion: reduce`, dampening continuous rotations and preserving immediate visual accessibility.
-- **Zero Horizontal Overflow:** Strict layout bounds guarantee clean responsiveness across desktop (1440x900+) down to mobile viewports (390x844).
-
----
-
-## 👤 Author & Contact
-
-**Nasor Hidar**  
-*Full-Stack Software Engineer &middot; Machine Learning &middot; Usable Cybersecurity*  
-- **Email:** [nasorhidar@gmail.com](mailto:nasorhidar@gmail.com)  
-- **Phone:** [+880 1877695242](tel:+8801877695242)  
-- **Location:** Savar, Dhaka, Bangladesh  
-- **LinkedIn:** [linkedin.com/in/nasor-hidar](https://www.linkedin.com/in/nasor-hidar)  
-- **GitHub:** [github.com/NasorHidar](https://github.com/NasorHidar)  
-- **Codeforces:** [codeforces.com/profile/Undefined_Code](https://codeforces.com/profile/Undefined_Code)  
-- **CodeChef:** [codechef.com/users/undefined_code](https://www.codechef.com/users/undefined_code)
+Then open `http://localhost:8000`.
